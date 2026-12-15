@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { interpretarPedido, criarCliente, MODELO_PADRAO } from '../src/modules/interpreter/interpreter.service.js';
 import { avaliarCaso, resumirAvaliacoes } from '../src/modules/interpreter/interpreter.eval.js';
+import { ehErroFatal } from '../src/modules/interpreter/interpreter.errors.js';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -102,7 +103,9 @@ async function main() {
 
   console.log(`Interpretando ${casos.length} caso(s) com ${modelo}...`);
   const client = criarCliente();
+  let interrompida = null;
   const resultados = await executarEmLotes(casos, args.simultaneos, async (caso) => {
+    if (interrompida) return { id: caso.id, grupo: caso.grupo, texto: caso.texto, erro: 'não executado (execução interrompida)' };
     try {
       const r = await interpretarPedido(caso.texto, { client, modelo });
       const avaliacao = avaliarCaso(caso, r.pedido);
@@ -110,9 +113,16 @@ async function main() {
       return { id: caso.id, grupo: caso.grupo, texto: caso.texto, pedido: r.pedido, avaliacao, uso: r.uso, stopReason: r.stopReason };
     } catch (erro) {
       console.log(`ERRO  ${caso.id} - ${erro.message}`);
+      if (ehErroFatal(erro) && !interrompida) interrompida = erro.message;
       return { id: caso.id, grupo: caso.grupo, texto: caso.texto, erro: erro.message };
     }
   });
+
+  if (interrompida) {
+    console.error('\nExecução interrompida no primeiro erro de chave ou de crédito. Nada foi gravado em results/.');
+    console.error(`Motivo: ${interrompida}`);
+    process.exit(1);
+  }
 
   const comAvaliacao = resultados.filter((r) => r.avaliacao);
   const resumo = resumirAvaliacoes(comAvaliacao.map((r) => r.avaliacao));

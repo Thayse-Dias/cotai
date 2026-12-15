@@ -1,0 +1,57 @@
+{
+  "aviso": "Dados fictícios para demonstração e testes. Nenhum fornecedor real cotou estes preços.",
+  "hoje": "2026-12-14",
+  "pedido": {
+    "itens": [
+      { "chave": "cimento", "descricao": "Cimento CP II-Z-32, saco de 50 kg", "quantidade": 20, "unidadeBase": "saco" },
+      { "chave": "tijolo", "descricao": "Tijolo cerâmico 8 furos 9×19×19 cm", "quantidade": 300, "unidadeBase": "un" },
+      { "chave": "trelica", "descricao": "Treliça concretada", "quantidade": 12, "unidadeBase": "m" }
+    ]
+  },
+  "propostas": [
+    {
+      "id": "A", "fornecedor": "Depósito Modelo A", "statusFornecedor": "Em verificação",
+      "validade": "2026-12-23", "prazoEntregaDias": 1, "frete": 40, "descontoAVistaPercentual": 5,
+      "itens": [
+        { "chave": "cimento", "precoUnitario": 51.0, "unidadeDoPreco": "saco" },
+        { "chave": "tijolo", "precoUnitario": 1.2, "unidadeDoPreco": "un" },
+        { "chave": "trelica", "precoUnitario": 16.0, "unidadeDoPreco": "m", "ambiguidade": "quantidade sem unidade na tabela; a observação cita barras de 1,20 m, então entendi metros (confirmar)." }
+      ]
+    },
+    {
+      "id": "B", "fornecedor": "Construções Modelo B", "statusFornecedor": "Pendente",
+      "validade": null, "prazoEntregaDias": 1, "frete": 60,
+      "itens": [
+        { "chave": "cimento", "precoUnitario": 52.0, "unidadeDoPreco": "saco" },
+        { "chave": "tijolo", "precoUnitario": 1.25, "unidadeDoPreco": "un" },
+        { "chave": "trelica", "precoUnitario": 17.0, "unidadeDoPreco": "m" }
+      ]
+    },
+    {
+      "id": "C", "fornecedor": "Home Center Modelo C", "statusFornecedor": "Pendente",
+      "validade": "2026-12-21", "prazoEntregaDias": 2, "frete": 35, "freteGratisAcima": 300, "descontoAVistaPercentual": 3,
+      "itens": [
+        { "chave": "cimento", "precoUnitario": 54.9, "unidadeDoPreco": "saco" },
+        { "chave": "tijolo", "precoUnitario": 1.35, "unidadeDoPreco": "un" },
+        { "chave": "trelica", "precoUnitario": 18.5, "unidadeDoPreco": "m" }
+      ]
+    },
+    {
+      "id": "D", "fornecedor": "Centro de Materiais D", "statusFornecedor": "Pendente",
+      "validade": "2026-12-19", "prazoEntregaDias": 1, "frete": 45,
+      "itens": [
+        { "chave": "cimento", "precoUnitario": 49.5, "unidadeDoPreco": "saco" },
+        { "chave": "tijolo", "precoUnitario": 1150.0, "unidadeDoPreco": "milheiro" },
+        { "chave": "trelica", "precoUnitario": 15.5, "unidadeDoPreco": "m" }
+      ],
+      "alertas": ["Foto com baixa nitidez: conferir os valores lidos."]
+    },
+    {
+      "id": "E", "fornecedor": "Tintas e Hidráulica E", "statusFornecedor": "Pendente",
+      "validade": "2026-12-17", "prazoEntregaDias": 1, "frete": 30,
+      "itens": [
+        { "chave": "tinta", "precoUnitario": 57.0, "unidadeDoPreco": "lata" }
+      ]
+    }
+  ]
+}
