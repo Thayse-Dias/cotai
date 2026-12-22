@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pool } from './config/database.js';
 import { HttpError, indisponivel } from './http/errors.js';
 import { tratarErros } from './http/error-handler.js';
@@ -9,6 +11,7 @@ import { interpretarPedido } from './modules/interpreter/interpreter.service.js'
 import { ehErroFatal } from './modules/interpreter/interpreter.errors.js';
 
 const app = express();
+const pastaWeb = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'web');
 
 app.disable('x-powered-by');
 app.use(express.json());
@@ -66,6 +69,17 @@ app.get('/health/database', async (req, res) => {
 app.use('/api', exigirChave);
 app.use('/api/fornecedores', fornecedoresRouter);
 app.use('/api', ordersRouter);
+
+// Interface web (arquivos estáticos). A política de segurança de conteúdo só permite recursos da própria origem.
+app.use(express.static(pastaWeb, {
+  index: 'index.html',
+  setHeaders(res) {
+    res.setHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Cache-Control', 'no-cache');
+  }
+}));
 
 // Rota inexistente
 app.use((req, res) => {

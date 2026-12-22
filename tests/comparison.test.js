@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { converterPreco } from '../src/modules/comparison/units.js';
+import { converterPreco, normalizarUnidade } from '../src/modules/comparison/units.js';
 import { compararPropostas, diasEntre } from '../src/modules/comparison/compare.js';
 import { ehErroFatal } from '../src/modules/interpreter/interpreter.errors.js';
 
@@ -34,6 +34,32 @@ describe('converterPreco', () => {
   it('recusa preço ausente ou negativo', () => {
     expect(converterPreco({ precoUnitario: null, unidadeBase: 'un' }).ok).toBe(false);
     expect(converterPreco({ precoUnitario: -1, unidadeBase: 'un' }).ok).toBe(false);
+  });
+});
+
+describe('normalização de unidades', () => {
+  it.each([
+    ['sacos', 'saco'], ['Saco', 'saco'], ['sc', 'saco'],
+    ['metros', 'm'], ['MT', 'm'], ['mts', 'm'],
+    ['unidades', 'un'], ['Und.', 'un'], ['pç', 'un'], ['peças', 'un'],
+    ['quilos', 'kg'], ['litros', 'l'], ['barras', 'barra'], ['milheiros', 'milheiro'], ['latas', 'lata']
+  ])('%s vira %s', (entrada, esperado) => {
+    expect(normalizarUnidade(entrada)).toBe(esperado);
+  });
+
+  it('trata plural e singular como a mesma unidade ao converter', () => {
+    expect(converterPreco({ precoUnitario: 51, unidadeDoPreco: 'saco', unidadeBase: 'sacos' })).toMatchObject({ ok: true, precoBase: 51, convertido: false });
+    expect(converterPreco({ precoUnitario: 16, unidadeDoPreco: 'm', unidadeBase: 'metros' })).toMatchObject({ ok: true, precoBase: 16 });
+  });
+
+  it('converte milheiros mesmo quando o pedido diz “unidades”', () => {
+    const r = converterPreco({ precoUnitario: 1150, unidadeDoPreco: 'Milheiros', unidadeBase: 'unidades' });
+    expect(r).toMatchObject({ ok: true, precoBase: 1.15, convertido: true });
+  });
+
+  it('continua recusando unidades diferentes que não sabe converter', () => {
+    expect(converterPreco({ precoUnitario: 10, unidadeDoPreco: 'caixa', unidadeBase: 'm' }).ok).toBe(false);
+    expect(converterPreco({ precoUnitario: 10, unidadeDoPreco: 'saco', unidadeBase: 'barra' }).ok).toBe(false);
   });
 });
 

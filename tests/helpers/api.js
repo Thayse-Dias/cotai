@@ -10,6 +10,9 @@ const original = { interpretador: app.locals.interpretador, hoje: app.locals.hoj
 export function restaurarApp() {
   app.locals.interpretador = original.interpretador;
   app.locals.hoje = () => HOJE;
+  // O .env de quem desenvolve pode ter uma API_KEY (o config/database.js carrega o arquivo).
+  // Os testes da API partem sempre sem chave; o teste de autenticação define a sua própria.
+  delete process.env.API_KEY;
 }
 export function trocarInterpretador(fn) {
   app.locals.interpretador = fn;

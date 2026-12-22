@@ -18,10 +18,11 @@
     "comparar:exemplo": "node scripts/comparar-exemplo.js",
     "interpretar": "node scripts/interpretar.js",
     "migrate": "node scripts/migrate.js up",
-   "migrate:status": "node scripts/migrate.js status",
-   "migrate:test": "node scripts/migrate.js up --test",
-   "db:reset:test": "node scripts/migrate.js reset --test",
-   "seed:fornecedores": "node scripts/semear-fornecedores.js"
+    "migrate:status": "node scripts/migrate.js status",
+    "migrate:test": "node scripts/migrate.js up --test",
+    "db:reset:test": "node scripts/migrate.js reset --test",
+    "seed:fornecedores": "node scripts/semear-fornecedores.js",
+    "demo": "node scripts/demo-fluxo.js"
   },
   "keywords": [],
   "author": "",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^28.1.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
